@@ -8,6 +8,8 @@ const {
   title = "UMA Bakery & Sweet House — Since 1997",
   description = "UMA Bakery & Sweet House has been serving freshly baked cakes, pastries, breads, traditional sweets, and savouries across three neighbourhood branches since 1997.",
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <!doctype html>
@@ -17,15 +19,15 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f0e6d6" id="theme-color-meta" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/branch1.png" />
+    <meta property="og:image" content={`${base}/branch1.png`} />
 
     <!-- Google Fonts Preconnect & Display Swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

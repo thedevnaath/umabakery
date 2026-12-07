@@ -3,6 +3,8 @@ import fs from "node:fs";
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 // Check for user-provided logo PNG in public directory
 const logoFileNames = ["logo.png", "logo.PNG", "uma-logo.png", "bakery-logo.png"];
 const logoFile = logoFileNames.find((filename) =>
@@ -14,7 +16,7 @@ const branches = [
   {
     name: "Prem Nagar",
     tag: "Branch 01",
-    image: "/branch1.png",
+    image: `${base}/branch1.png`,
     phone: "08825448370",
     telLink: "tel:+918825448370",
     waLink: "https://wa.me/918825448370",
@@ -23,7 +25,7 @@ const branches = [
   {
     name: "School Line",
     tag: "Branch 02",
-    image: "/branch2.png",
+    image: `${base}/branch2.png`,
     phone: "9933200495",
     telLink: "tel:+919933200495",
     waLink: "https://wa.me/919933200495",
@@ -32,7 +34,7 @@ const branches = [
   {
     name: "Shadipur",
     tag: "Branch 03",
-    image: "/branch3.png",
+    image: `${base}/branch3.png`,
     phone: "09840548053",
     telLink: "tel:+919840548053",
     waLink: "https://wa.me/919840548053",
@@ -62,7 +64,7 @@ const branches = [
       >
         {logoFile ? (
           <img
-            src={`/${logoFile}`}
+            src={`${base}/${logoFile}`}
             alt="UMA Bakery & Sweet House"
             class="h-9 w-auto object-contain"
             width="144"
@@ -85,6 +87,7 @@ const branches = [
         <a href="#about" class="nav-link">About</a>
         <a href="#offerings" class="nav-link">Offerings</a>
         <a href="#branches" class="nav-link">Branches</a>
+        <a href="#feedback" class="nav-link">Feedback</a>
 
         <!-- Theme Toggle (Moon / Sun) -->
         <button
@@ -224,6 +227,7 @@ const branches = [
         <a href="#about" class="mobile-nav-link">About</a>
         <a href="#offerings" class="mobile-nav-link">Offerings</a>
         <a href="#branches" class="mobile-nav-link">Branches</a>
+        <a href="#feedback" class="mobile-nav-link">Feedback</a>
       </div>
     </div>
   </header>
@@ -701,6 +705,153 @@ const branches = [
       </div>
     </section>
 
+
+    <!-- ────────────────────────────────────────────────── -->
+    <!-- FEEDBACK SECTION (FeedCasket)                      -->
+    <!-- ────────────────────────────────────────────────── -->
+    <section id="feedback" class="py-24 md:py-36 bg-surface border-t border-line-subtle">
+      <div class="mx-auto max-w-3xl px-6">
+
+        <div class="flex items-center gap-3 mb-6">
+          <span class="block w-8 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-xs font-sans font-medium tracking-[0.2em] uppercase text-on-surface-muted">
+            Your Feedback
+          </span>
+        </div>
+
+        <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-on-surface leading-tight mb-4">
+          Share your experience with us.
+        </h2>
+        <p class="text-on-surface-muted text-base sm:text-lg max-w-xl mb-12">
+          Visited one of our branches recently? Let us know how we did — your thoughts help us serve you better every day.
+        </p>
+
+        <form id="feedcasket-form" class="space-y-8" novalidate>
+          <!-- 1–5 Star Rating -->
+          <div>
+            <span id="rating-label" class="block text-xs font-sans font-semibold tracking-[0.16em] uppercase text-on-surface-muted mb-3">
+              Rating <span class="text-accent" aria-hidden="true">*</span>
+            </span>
+            <div
+              id="rating-stars"
+              class="inline-flex items-center gap-1.5"
+              role="radiogroup"
+              aria-labelledby="rating-label"
+            >
+              {[1, 2, 3, 4, 5].map((value) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  aria-label={`Rate ${value} out of 5 stars`}
+                  data-rating={value}
+                  class="star-btn p-1.5 rounded-md text-on-surface-subtle hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                >
+                  <!-- Lucide Star icon -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="star-svg transition-colors duration-150"
+                    aria-hidden="true"
+                  >
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </button>
+              ))}
+              <span id="rating-text" class="ml-3 text-sm font-sans text-on-surface-muted"></span>
+            </div>
+          </div>
+
+          <!-- Feedback Text -->
+          <div>
+            <label for="fc-feedback-text" class="block text-xs font-sans font-semibold tracking-[0.16em] uppercase text-on-surface-muted mb-2.5">
+              Your Feedback <span class="text-accent" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="fc-feedback-text"
+              name="ftext"
+              rows="4"
+              required
+              placeholder="Tell us about your visit, a cake you ordered, or anything you'd like to share..."
+              class="fc-input resize-y min-h-[112px]"
+            ></textarea>
+          </div>
+
+          <!-- Optional Visitor Name & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="fc-visitor-name" class="block text-xs font-sans font-semibold tracking-[0.16em] uppercase text-on-surface-muted mb-2.5">
+                Name <span class="font-normal lowercase tracking-normal text-on-surface-subtle">(optional)</span>
+              </label>
+              <input
+                id="fc-visitor-name"
+                name="visitor_name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+                class="fc-input"
+              />
+            </div>
+            <div>
+              <label for="fc-visitor-email" class="block text-xs font-sans font-semibold tracking-[0.16em] uppercase text-on-surface-muted mb-2.5">
+                Email <span class="font-normal lowercase tracking-normal text-on-surface-subtle">(optional)</span>
+              </label>
+              <input
+                id="fc-visitor-email"
+                name="visitor_email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="fc-input"
+              />
+            </div>
+          </div>
+
+          <!-- Submit & Status -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+            <button
+              id="fc-submit-btn"
+              type="submit"
+              class="fc-submit-btn inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg text-sm font-sans font-medium tracking-wide transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <!-- Lucide Send icon -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+              <span id="fc-submit-label">Send Feedback</span>
+            </button>
+
+            <p
+              id="fc-status"
+              role="status"
+              aria-live="polite"
+              class="text-sm font-sans text-on-surface-muted hidden"
+            ></p>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
   </main>
 
 
@@ -723,6 +874,7 @@ const branches = [
           <a href="#about" class="hover:text-accent transition-colors duration-200">About</a>
           <a href="#offerings" class="hover:text-accent transition-colors duration-200">Offerings</a>
           <a href="#branches" class="hover:text-accent transition-colors duration-200">Branches</a>
+          <a href="#feedback" class="hover:text-accent transition-colors duration-200">Feedback</a>
         </nav>
       </div>
 
@@ -879,6 +1031,50 @@ const branches = [
     background-color: color-mix(in srgb, var(--color-surface-muted) 60%, transparent);
     border-color: var(--color-line-subtle);
   }
+
+  /* FeedCasket feedback form styles */
+  .fc-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-on-surface);
+    background-color: var(--color-surface-warm);
+    border: 1px solid var(--color-line-subtle);
+    border-radius: 0.5rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .fc-input::placeholder {
+    color: var(--color-on-surface-subtle);
+  }
+  .fc-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .star-btn.active,
+  .star-btn.hovered {
+    color: var(--color-accent);
+  }
+  .star-btn.active .star-svg,
+  .star-btn.hovered .star-svg {
+    fill: var(--color-accent);
+  }
+
+  .fc-submit-btn {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+  [data-theme="dark"] .fc-submit-btn {
+    color: var(--color-surface);
+  }
+  .fc-submit-btn:hover:not(:disabled) {
+    background-color: var(--color-accent-muted);
+  }
+  .fc-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
 </style>
 
 
@@ -1027,5 +1223,176 @@ const branches = [
         window.scrollTo({ top: targetPos, behavior: "smooth" });
       }
     });
+  });
+
+
+  // ── FeedCasket Feedback Widget ────────────────────────
+  interface FeedCasketUser {
+    email?: string | null;
+    name?: string | null;
+  }
+
+  async function submitFeedCasket({
+    feedbackText,
+    ratingValue,
+    currentUser,
+  }: {
+    feedbackText: string;
+    ratingValue: number;
+    currentUser?: FeedCasketUser | null;
+  }): Promise<Response> {
+    let referringHostname: string | null = null;
+    if (document.referrer) {
+      try {
+        referringHostname = new URL(document.referrer).hostname;
+      } catch {
+        referringHostname = null;
+      }
+    }
+
+    const navAny = navigator as Navigator & {
+      userAgentData?: {
+        brands?: Array<{ brand: string; version: string }>;
+        platform?: string;
+      };
+    };
+
+    const response = await fetch("http://localhost:8787/api/v1/feedback", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-FeedCasket-Key": "fc_pub_647ebddc17481a99f4478794d1d43e2243ed8e6825022a82debb7c8ce5e98605",
+      },
+      body: JSON.stringify({
+        ftext: feedbackText,
+        rating_value: ratingValue,
+        visitor_email: currentUser?.email ?? null,
+        visitor_name: currentUser?.name ?? null,
+        source_hostname: window.location.hostname,
+        page_path: window.location.pathname,
+        page_title: document.title,
+        submitted_at: new Date().toISOString(),
+        widget_version: "1.0.0",
+        referring_hostname: referringHostname,
+        browser_family: navAny.userAgentData?.brands?.[0]?.brand ?? navigator.userAgent,
+        browser_version: navAny.userAgentData?.brands?.[0]?.version ?? null,
+        os_family: navAny.userAgentData?.platform ?? navigator.platform,
+        device_category: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        screen_dimensions: { width: window.screen.width, height: window.screen.height },
+        browser_language: navigator.language,
+        time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      }),
+    });
+
+    return response;
+  }
+
+  const fcForm = document.getElementById("feedcasket-form") as HTMLFormElement | null;
+  const starButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".star-btn"));
+  const ratingTextEl = document.getElementById("rating-text");
+  const feedbackInput = document.getElementById("fc-feedback-text") as HTMLTextAreaElement | null;
+  const nameInput = document.getElementById("fc-visitor-name") as HTMLInputElement | null;
+  const emailInput = document.getElementById("fc-visitor-email") as HTMLInputElement | null;
+  const submitBtn = document.getElementById("fc-submit-btn") as HTMLButtonElement | null;
+  const submitLabel = document.getElementById("fc-submit-label");
+  const statusEl = document.getElementById("fc-status");
+
+  const ratingLabels: Record<number, string> = {
+    1: "Poor",
+    2: "Fair",
+    3: "Good",
+    4: "Very Good",
+    5: "Excellent",
+  };
+
+  let selectedRating = 0;
+
+  function renderStars(hoverValue = 0): void {
+    const activeLimit = hoverValue || selectedRating;
+    starButtons.forEach((btn) => {
+      const val = Number(btn.dataset.rating);
+      btn.classList.toggle("active", val <= selectedRating);
+      btn.classList.toggle("hovered", hoverValue > 0 && val <= hoverValue);
+      btn.setAttribute("aria-checked", String(val === selectedRating));
+    });
+    if (ratingTextEl) {
+      ratingTextEl.textContent = activeLimit ? `${activeLimit}/5 — ${ratingLabels[activeLimit]}` : "";
+    }
+  }
+
+  starButtons.forEach((btn) => {
+    const val = Number(btn.dataset.rating);
+    btn.addEventListener("click", () => {
+      selectedRating = val;
+      renderStars();
+    });
+    btn.addEventListener("mouseenter", () => renderStars(val));
+    btn.addEventListener("mouseleave", () => renderStars(0));
+  });
+
+  function showStatus(message: string, isError = false): void {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.remove("hidden", "text-on-surface-muted", "text-accent");
+    statusEl.classList.add(isError ? "text-accent" : "text-on-surface-muted");
+  }
+
+  fcForm?.addEventListener("submit", async (e: SubmitEvent) => {
+    e.preventDefault();
+
+    const feedbackText = feedbackInput?.value.trim() ?? "";
+    const visitorName = nameInput?.value.trim() || null;
+    const visitorEmail = emailInput?.value.trim() || null;
+
+    if (selectedRating < 1 || selectedRating > 5) {
+      showStatus("Please select a star rating from 1 to 5.", true);
+      starButtons[0]?.focus();
+      return;
+    }
+
+    if (!feedbackText) {
+      showStatus("Please enter your feedback before sending.", true);
+      feedbackInput?.focus();
+      return;
+    }
+
+    if (visitorEmail && emailInput && !emailInput.checkValidity()) {
+      showStatus("Please enter a valid email address.", true);
+      emailInput.focus();
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = "Sending...";
+    if (statusEl) statusEl.classList.add("hidden");
+
+    try {
+      const res = await submitFeedCasket({
+        feedbackText,
+        ratingValue: selectedRating,
+        currentUser: {
+          name: visitorName,
+          email: visitorEmail,
+        },
+      });
+
+      if (!res.ok) {
+        throw new Error(`Request failed with status ${res.status}`);
+      }
+
+      fcForm.reset();
+      selectedRating = 0;
+      renderStars();
+      showStatus("Thank you! Your feedback has been received.");
+    } catch {
+      showStatus(
+        "Could not send feedback right now. Please ensure the feedback service is running and try again.",
+        true
+      );
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = "Send Feedback";
+    }
   });
 </script>
