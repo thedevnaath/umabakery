@@ -1,0 +1,1031 @@
+---
+import fs from "node:fs";
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+
+// Check for user-provided logo PNG in public directory
+const logoFileNames = ["logo.png", "logo.PNG", "uma-logo.png", "bakery-logo.png"];
+const logoFile = logoFileNames.find((filename) =>
+  fs.existsSync(new URL(`../../public/${filename}`, import.meta.url))
+);
+
+// Actual bakery branches — strictly verified mapping & details
+const branches = [
+  {
+    name: "Prem Nagar",
+    tag: "Branch 01",
+    image: "/branch1.png",
+    phone: "08825448370",
+    telLink: "tel:+918825448370",
+    waLink: "https://wa.me/918825448370",
+    maps: "https://maps.app.goo.gl/sZ93BUZL9xmByseQ6",
+  },
+  {
+    name: "School Line",
+    tag: "Branch 02",
+    image: "/branch2.png",
+    phone: "9933200495",
+    telLink: "tel:+919933200495",
+    waLink: "https://wa.me/919933200495",
+    maps: "https://maps.app.goo.gl/gMiTDbdcFiWU5yqQ9",
+  },
+  {
+    name: "Shadipur",
+    tag: "Branch 03",
+    image: "/branch3.png",
+    phone: "09840548053",
+    telLink: "tel:+919840548053",
+    waLink: "https://wa.me/919840548053",
+    maps: "https://maps.app.goo.gl/dUr7sSi9mJ2ZGJLq6",
+  },
+];
+---
+
+<Layout
+  title="UMA Bakery & Sweet House — Traditional Neighbourhood Bakery Est. 1997"
+  description="UMA Bakery & Sweet House — A cherished neighbourhood bakery established in 1997. Serving freshly baked cakes, pastries, bread, puffs, traditional sweets, samosas, and namkeens across three branches in Prem Nagar, School Line, and Shadipur."
+>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- NAVIGATION BAR                                         -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <header
+    id="site-header"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  >
+    <div class="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+      <!-- Bakery Logo / Typographic Wordmark -->
+      <a
+        href="#"
+        class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+        aria-label="UMA Bakery & Sweet House — Home"
+      >
+        {logoFile ? (
+          <img
+            src={`/${logoFile}`}
+            alt="UMA Bakery & Sweet House"
+            class="h-9 w-auto object-contain"
+            width="144"
+            height="36"
+          />
+        ) : (
+          <div class="flex flex-col">
+            <span class="font-heading text-lg font-bold tracking-tight text-on-surface">
+              UMA<span class="text-accent">&nbsp;BAKERY</span>
+            </span>
+            <span class="text-[0.625rem] font-sans tracking-[0.25em] uppercase text-on-surface-muted -mt-1">
+              &amp; Sweet House
+            </span>
+          </div>
+        )}
+      </a>
+
+      <!-- Desktop Navigation Links & Theme Toggle -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#offerings" class="nav-link">Offerings</a>
+        <a href="#branches" class="nav-link">Branches</a>
+
+        <!-- Theme Toggle (Moon / Sun) -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch color theme"
+          class="theme-toggle-btn"
+          title="Toggle dark / light theme"
+        >
+          <!-- Sun icon (visible in dark mode) -->
+          <svg
+            class="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (visible in light mode) -->
+          <svg
+            class="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Controls -->
+      <div class="flex items-center gap-2 md:hidden">
+        <!-- Mobile Theme Toggle -->
+        <button
+          id="theme-toggle-mobile"
+          type="button"
+          aria-label="Switch color theme"
+          class="theme-toggle-btn"
+        >
+          <svg
+            class="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg
+            class="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="w-10 h-10 flex items-center justify-center rounded-md text-on-surface hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <svg
+            id="mobile-menu-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu-drawer md:hidden"
+    >
+      <div class="px-6 py-6 border-t border-line-subtle flex flex-col gap-4">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#offerings" class="mobile-nav-link">Offerings</a>
+        <a href="#branches" class="mobile-nav-link">Branches</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT AREA                                      -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ────────────────────────────────────────────────── -->
+    <!-- HERO SECTION                                       -->
+    <!-- ────────────────────────────────────────────────── -->
+    <section
+      id="hero"
+      class="relative min-h-[92vh] lg:min-h-screen flex items-center overflow-hidden bg-surface pt-20"
+    >
+      <!-- Parallax SVG Decorative Illustrations (Gentle sense of depth, lightweight) -->
+      <div class="hero-artwork-container absolute inset-0 pointer-events-none" aria-hidden="true">
+        <!-- Artisan Cupcake -->
+        <div class="hero-float" data-speed="0.022" style="top: 14%; left: 8%;">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg" class="bakery-art text-accent">
+            <path d="M22 46C22 30 32 22 42 22C52 22 62 30 62 46Z" fill="currentColor"/>
+            <path d="M19 46L24 72H60L65 46Z" fill="currentColor" opacity="0.4"/>
+            <circle cx="36" cy="35" r="2.5" fill="var(--color-surface)"/>
+            <circle cx="47" cy="31" r="2" fill="var(--color-surface)"/>
+            <circle cx="42" cy="39" r="1.5" fill="var(--color-surface)"/>
+            <circle cx="42" cy="18" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <!-- Tiered Celebration Cake -->
+        <div class="hero-float" data-speed="0.016" style="top: 22%; right: 10%;">
+          <svg width="104" height="104" viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg" class="bakery-art text-accent-warm">
+            <rect x="24" y="58" width="56" height="22" rx="3" fill="currentColor"/>
+            <rect x="30" y="40" width="44" height="18" rx="3" fill="currentColor" opacity="0.8"/>
+            <rect x="37" y="24" width="30" height="16" rx="3" fill="currentColor" opacity="0.6"/>
+            <ellipse cx="52" cy="22" rx="5" ry="3" fill="currentColor" opacity="0.3"/>
+            <line x1="52" y1="19" x2="52" y2="11" stroke="currentColor" stroke-width="2"/>
+            <circle cx="52" cy="9" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <!-- Traditional Wrapped Sweet / Confection -->
+        <div class="hero-float" data-speed="0.026" style="bottom: 24%; left: 11%;">
+          <svg width="70" height="52" viewBox="0 0 70 52" fill="none" xmlns="http://www.w3.org/2000/svg" class="bakery-art text-accent">
+            <ellipse cx="35" cy="26" rx="16" ry="12" fill="currentColor"/>
+            <path d="M19 26C13 20 7 23 5 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M51 26C57 20 63 23 65 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Flaky Crescent / Puff Pastry -->
+        <div class="hero-float" data-speed="0.019" style="bottom: 18%; right: 14%;">
+          <svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="bakery-art text-accent-warm">
+            <path d="M12 48Q28 12 48 32Q68 12 84 48Q64 54 48 45Q32 54 12 48Z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <!-- Artisanal Cookie with Chocolate Chips -->
+        <div class="hero-float hidden lg:block" data-speed="0.024" style="top: 56%; left: 5%;">
+          <svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg" class="bakery-art text-accent-muted">
+            <circle cx="27" cy="27" r="20" fill="currentColor"/>
+            <circle cx="21" cy="22" r="2.5" fill="var(--color-surface)"/>
+            <circle cx="33" cy="20" r="2" fill="var(--color-surface)"/>
+            <circle cx="24" cy="33" r="2.2" fill="var(--color-surface)"/>
+            <circle cx="35" cy="31" r="1.8" fill="var(--color-surface)"/>
+          </svg>
+        </div>
+
+        <!-- Spiced Samosa Triangle -->
+        <div class="hero-float hidden lg:block" data-speed="0.014" style="top: 45%; right: 6%;">
+          <svg width="58" height="58" viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg" class="bakery-art text-accent">
+            <path d="M29 9L51 46C51 46 40 50 29 50C18 50 7 46 7 46L29 9Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Hero Typographic Content -->
+      <div class="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-32 md:py-40 w-full">
+        <div class="max-w-3xl">
+
+          <!-- Heritage Badge -->
+          <div class="mb-8 flex items-center gap-3">
+            <span class="block w-10 sm:w-14 h-px bg-accent" aria-hidden="true"></span>
+            <p class="text-xs sm:text-sm font-sans font-medium tracking-[0.22em] uppercase text-on-surface-muted">
+              Est. 1997 · Neighbourhood Bakery
+            </p>
+          </div>
+
+          <!-- Prominent Editorial Heading Composition -->
+          <h1 class="font-heading leading-[0.92] tracking-tight">
+            <span class="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-on-surface">
+              Uma
+            </span>
+            <span class="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-accent mt-2">
+              Bakery <span class="text-on-surface-subtle font-light">&amp;</span>
+            </span>
+            <span class="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal italic text-on-surface-secondary mt-1">
+              Sweet House
+            </span>
+          </h1>
+
+          <!-- Tagline -->
+          <p class="mt-8 sm:mt-10 text-base sm:text-lg md:text-xl text-on-surface-muted max-w-xl leading-relaxed">
+            Freshly baked cakes, pastries, breads, and authentic sweets — serving our community with warmth and time-honoured recipes since 1997.
+          </p>
+
+          <!-- Intentional Call to Action -->
+          <div class="mt-10 sm:mt-12 flex items-center gap-8">
+            <a
+              href="#branches"
+              class="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium tracking-wide text-accent hover:text-accent-warm transition-colors duration-200 group"
+            >
+              <span>Explore our three branches</span>
+              <!-- Lucide ChevronsRight icon -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
+                <path d="m6 17 5-5-5-5"></path>
+                <path d="m13 17 5-5-5-5"></path>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-on-surface-subtle opacity-40 hover:opacity-75 transition-opacity"
+        aria-hidden="true"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="scroll-cue"
+        >
+          <path d="m7 13 5 5 5-5"></path>
+          <path d="m7 6 5 5 5-5"></path>
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- ────────────────────────────────────────────────── -->
+    <!-- ABOUT SECTION: HERITAGE & IDENTITY                 -->
+    <!-- ────────────────────────────────────────────────── -->
+    <section id="about" class="py-24 md:py-36 bg-surface-warm border-y border-line-subtle">
+      <div class="mx-auto max-w-4xl px-6">
+
+        <div class="flex items-center gap-3 mb-6">
+          <span class="block w-8 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-xs font-sans font-medium tracking-[0.2em] uppercase text-on-surface-muted">
+            Our Story &amp; Identity
+          </span>
+        </div>
+
+        <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-on-surface leading-tight">
+          A traditional neighbourhood bakery, crafted with care since 1997.
+        </h2>
+
+        <div class="mt-10 sm:mt-12 space-y-6 text-on-surface-secondary text-base sm:text-lg leading-relaxed max-w-2xl font-sans">
+          <p>
+            Established in 1997, UMA Bakery &amp; Sweet House has spent nearly three decades as a trusted neighbourhood staple. Built around the quiet rhythm of morning bakes and familiar smiles, our bakery has grown from humble beginnings into three welcoming branches serving local families and visitors every day.
+          </p>
+          <p>
+            Our craft remains rooted in simple, honest traditions: wholesome ingredients, recipes refined through decades of daily baking, and the timeless warmth of a neighbourhood shop. Whether stopping by for fresh morning bread, custom-crafted cakes for milestone celebrations, or our freshly fried samosas and warm egg puffs, our doors are open to greet you.
+          </p>
+          <p class="text-on-surface-muted italic text-sm sm:text-base">
+            Three branches. Nearly thirty years of dedication. Proudly serving our local community.
+          </p>
+        </div>
+
+        <!-- Established Year Marker -->
+        <div class="mt-14 sm:mt-16 flex items-baseline gap-4">
+          <span
+            class="font-heading text-6xl sm:text-7xl md:text-8xl font-bold text-accent leading-none"
+            aria-label="Established 1997"
+          >
+            1997
+          </span>
+          <span class="text-on-surface-muted text-sm sm:text-base font-sans pb-2">
+            — serving our neighbourhood for over 28 years
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ────────────────────────────────────────────────── -->
+    <!-- OFFERINGS SECTION                                  -->
+    <!-- ────────────────────────────────────────────────── -->
+    <section id="offerings" class="py-24 md:py-36 bg-surface">
+      <div class="mx-auto max-w-5xl px-6">
+
+        <!-- Section Kicker & Title -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="block w-8 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-xs font-sans font-medium tracking-[0.2em] uppercase text-on-surface-muted">
+            What We Bake &amp; Offer
+          </span>
+        </div>
+
+        <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-on-surface leading-tight mb-4">
+          Fresh from our ovens and sweet counters.
+        </h2>
+
+        <p class="text-on-surface-muted text-base sm:text-lg max-w-2xl mb-16 sm:mb-20">
+          Everything we prepare is made with fresh ingredients and traditional care — from celebratory cakes and flaky savoury puffs to authentic confections and teas.
+        </p>
+
+        <!-- Typographic Arrangement of Offerings (Minimal, Beautiful, Scannable) -->
+        <div class="space-y-16">
+
+          <!-- Subtle Prominence for Customer Favourites (Without false signature labels) -->
+          <div class="pb-12 border-b border-line-subtle">
+            <span class="text-xs font-sans font-semibold tracking-[0.18em] uppercase text-accent block mb-6">
+              Popular Customer Favourites
+            </span>
+            <div class="flex flex-wrap gap-x-10 sm:gap-x-16 gap-y-4">
+              <span class="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold text-on-surface">
+                Black Forest Cake
+              </span>
+              <span class="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold text-on-surface">
+                Egg Puffs
+              </span>
+              <span class="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold text-on-surface">
+                Samosas
+              </span>
+            </div>
+          </div>
+
+          <!-- Product Categories Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
+
+            <!-- Category 1: Cakes & Pastries (Important Business Area) -->
+            <div>
+              <h3 class="text-xs font-sans font-semibold tracking-[0.18em] uppercase mb-5 text-on-surface-muted">
+                Cakes &amp; Pastries
+              </h3>
+              <ul class="space-y-2.5 font-heading text-lg sm:text-xl text-on-surface-secondary">
+                <li>Birthday Cakes</li>
+                <li>Custom-Made Cakes</li>
+                <li>Wedding Cakes</li>
+                <li>Black Forest Cakes</li>
+                <li>Fresh Pastries</li>
+              </ul>
+            </div>
+
+            <!-- Category 2: Bread & Bakes -->
+            <div>
+              <h3 class="text-xs font-sans font-semibold tracking-[0.18em] uppercase mb-5 text-on-surface-muted">
+                Bread &amp; Savoury Puffs
+              </h3>
+              <ul class="space-y-2.5 font-heading text-lg sm:text-xl text-on-surface-secondary">
+                <li>Fresh Daily Bread</li>
+                <li>Cookies &amp; Biscuits</li>
+                <li>Puffs
+                  <span class="block font-sans text-xs sm:text-sm text-on-surface-subtle font-normal mt-1">
+                    Egg Puffs · Chicken Puffs · Paneer Puffs
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Category 3: Sweets & Treats -->
+            <div>
+              <h3 class="text-xs font-sans font-semibold tracking-[0.18em] uppercase mb-5 text-on-surface-muted">
+                Sweets &amp; Treats
+              </h3>
+              <ul class="space-y-2.5 font-heading text-lg sm:text-xl text-on-surface-secondary">
+                <li>Traditional Sweets</li>
+                <li>Chocolates</li>
+                <li>Ice Creams</li>
+                <li>Namkeens &amp; Savouries</li>
+              </ul>
+            </div>
+
+            <!-- Category 4: Snacks & Beverages -->
+            <div>
+              <h3 class="text-xs font-sans font-semibold tracking-[0.18em] uppercase mb-5 text-on-surface-muted">
+                Snacks &amp; Beverages
+              </h3>
+              <ul class="space-y-2.5 font-heading text-lg sm:text-xl text-on-surface-secondary">
+                <li>Samosas</li>
+                <li>Bakery Snacks</li>
+                <li>Soft Drinks</li>
+                <li>Beverages</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- Advance Orders & Custom Cakes Callout -->
+          <div class="pt-10 border-t border-line-subtle">
+            <div class="max-w-2xl">
+              <h4 class="font-heading text-xl sm:text-2xl font-semibold text-on-surface mb-2">
+                Advance Orders &amp; Custom Cakes
+              </h4>
+              <p class="text-on-surface-muted text-sm sm:text-base leading-relaxed">
+                We take advance orders for custom celebrations and wedding cakes.
+                <span class="block text-on-surface-subtle mt-1 italic">
+                  (Please note: Photo cakes are not offered.)
+                </span>
+                To place an advance cake order, simply call or WhatsApp any of our three branches directly.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ────────────────────────────────────────────────── -->
+    <!-- BRANCHES SECTION                                   -->
+    <!-- ────────────────────────────────────────────────── -->
+    <section id="branches" class="py-24 md:py-36 bg-surface-warm border-t border-line-subtle">
+      <div class="mx-auto max-w-6xl px-6">
+
+        <div class="flex items-center gap-3 mb-6">
+          <span class="block w-8 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-xs font-sans font-medium tracking-[0.2em] uppercase text-on-surface-muted">
+            Our Bakery Branches
+          </span>
+        </div>
+
+        <div class="max-w-2xl mb-16 sm:mb-20">
+          <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-on-surface leading-tight mb-4">
+            Visit us in person or order ahead.
+          </h2>
+          <p class="text-on-surface-muted text-base sm:text-lg">
+            Our three branches across town welcome you daily. Stop by for fresh treats, call ahead, or place your order conveniently via WhatsApp.
+          </p>
+        </div>
+
+        <!-- 3 Branch Cards Grid (Consistent 5:4 aspect ratio, polished natural presentation) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8">
+          {branches.map((branch) => (
+            <article class="branch-card flex flex-col justify-between">
+              <div>
+                <!-- Branch Exterior Photograph (Native 5:4 aspect ratio, preserved authenticity) -->
+                <div class="relative overflow-hidden rounded-xl aspect-[5/4] bg-surface-muted border border-line-subtle">
+                  <img
+                    src={branch.image}
+                    alt={`UMA Bakery & Sweet House — ${branch.name} branch exterior`}
+                    class="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02]"
+                    loading="lazy"
+                    decoding="async"
+                    width="1176"
+                    height="941"
+                  />
+                  <span class="absolute top-3 left-3 bg-surface/90 text-on-surface text-[0.6875rem] font-sans font-medium tracking-[0.15em] uppercase px-2.5 py-1 rounded backdrop-blur-xs">
+                    {branch.tag}
+                  </span>
+                </div>
+
+                <!-- Branch Details & Name -->
+                <div class="mt-6">
+                  <h3 class="font-heading text-2xl font-semibold text-on-surface">
+                    {branch.name}
+                  </h3>
+                  <p class="text-xs font-sans text-on-surface-subtle mt-0.5">
+                    UMA Bakery &amp; Sweet House
+                  </p>
+                </div>
+              </div>
+
+              <!-- Contact & Ordering Actions (Naturally integrated, no floating buttons) -->
+              <div class="mt-6 pt-5 border-t border-line-subtle flex flex-col gap-2.5">
+                <!-- Click to Call -->
+                <a
+                  href={branch.telLink}
+                  class="action-button"
+                  aria-label={`Call ${branch.name} branch at ${branch.phone}`}
+                >
+                  <!-- Lucide Phone icon -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span class="font-medium">{branch.phone}</span>
+                </a>
+
+                <!-- Order via WhatsApp -->
+                <a
+                  href={branch.waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-button"
+                  aria-label={`Order on WhatsApp with ${branch.name} branch`}
+                >
+                  <!-- Lucide MessageSquare icon -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>Order on WhatsApp</span>
+                </a>
+
+                <!-- External Google Maps Link (Exact share link) -->
+                <a
+                  href={branch.maps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-button"
+                  aria-label={`View ${branch.name} branch on Google Maps (opens in new tab)`}
+                >
+                  <!-- Lucide MapPin icon -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>View on Google Maps</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- FOOTER                                                 -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <footer class="py-14 sm:py-20 bg-surface-muted border-t border-line-subtle">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div>
+          <span class="font-heading text-xl font-bold text-on-surface">
+            UMA BAKERY <span class="text-accent">&amp;</span> SWEET HOUSE
+          </span>
+          <p class="mt-1 text-sm text-on-surface-muted font-sans">
+            Traditional neighbourhood bakery · Established in 1997.
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-on-surface-muted font-sans" aria-label="Footer links">
+          <a href="#about" class="hover:text-accent transition-colors duration-200">About</a>
+          <a href="#offerings" class="hover:text-accent transition-colors duration-200">Offerings</a>
+          <a href="#branches" class="hover:text-accent transition-colors duration-200">Branches</a>
+        </nav>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-line-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-on-surface-subtle font-sans">
+        <p>&copy; {new Date().getFullYear()} UMA Bakery &amp; Sweet House. All rights reserved.</p>
+        <p>Prem Nagar · School Line · Shadipur</p>
+      </div>
+    </div>
+  </footer>
+
+</Layout>
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- GLOBAL COMPONENT STYLES                                   -->
+<!-- ════════════════════════════════════════════════════════ -->
+<style is:global>
+  /* Navigation header states */
+  #site-header {
+    background-color: transparent;
+  }
+  #site-header.scrolled {
+    background-color: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  /* Navigation links */
+  .nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-on-surface-muted);
+    transition: color 0.2s ease;
+  }
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  .mobile-nav-link {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--color-on-surface-secondary);
+    transition: color 0.2s ease;
+    padding: 0.25rem 0;
+  }
+  .mobile-nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  /* Mobile menu drawer */
+  .mobile-menu-drawer {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    background-color: color-mix(in srgb, var(--color-surface) 98%, transparent);
+  }
+  .mobile-menu-drawer.open {
+    opacity: 1;
+  }
+
+  /* Theme toggle button & icons */
+  .theme-toggle-btn {
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--color-on-surface-muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+  }
+  .theme-toggle-btn:hover {
+    color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-on-surface) 5%, transparent);
+  }
+
+  .icon-sun,
+  .icon-moon {
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .icon-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0);
+  }
+  .icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  [data-theme="dark"] .icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  [data-theme="dark"] .icon-moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0);
+  }
+
+  /* Parallax SVG illustrations */
+  .bakery-art {
+    opacity: 0.14;
+    transition: opacity 0.3s ease;
+  }
+  [data-theme="dark"] .bakery-art {
+    opacity: 0.09;
+  }
+
+  .hero-float {
+    position: absolute;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+  }
+
+  /* Scroll cue animation */
+  @keyframes subtle-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+  .scroll-cue {
+    animation: subtle-bounce 2.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue {
+      animation: none;
+    }
+    .hero-float {
+      transition: none !important;
+    }
+  }
+
+  /* Branch action buttons (comfortable touch target, min 44px) */
+  .action-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-on-surface-secondary);
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .action-button:hover {
+    color: var(--color-on-surface);
+    background-color: color-mix(in srgb, var(--color-surface-muted) 60%, transparent);
+    border-color: var(--color-line-subtle);
+  }
+</style>
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- CLIENT-SIDE INTERACTIVITY SCRIPT                         -->
+<!-- ════════════════════════════════════════════════════════ -->
+<script>
+  // ── Theme toggle logic ────────────────────────────────
+  function toggleTheme(): void {
+    const html = document.documentElement;
+    const isDark = html.getAttribute("data-theme") === "dark";
+    const meta = document.getElementById("theme-color-meta");
+
+    if (isDark) {
+      html.removeAttribute("data-theme");
+      localStorage.setItem("theme", "light");
+      if (meta) meta.setAttribute("content", "#f0e6d6");
+    } else {
+      html.setAttribute("data-theme", "dark");
+      localStorage.setItem("theme", "dark");
+      if (meta) meta.setAttribute("content", "#1e1410");
+    }
+  }
+
+  document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
+  document.getElementById("theme-toggle-mobile")?.addEventListener("click", toggleTheme);
+
+
+  // ── Mobile menu toggle ────────────────────────────────
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn?.addEventListener("click", () => {
+    const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+    const nextState = !isOpen;
+    menuBtn.setAttribute("aria-expanded", String(nextState));
+
+    if (mobileMenu) {
+      if (nextState) {
+        mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+        mobileMenu.classList.add("open");
+      } else {
+        mobileMenu.style.maxHeight = "0";
+        mobileMenu.classList.remove("open");
+      }
+    }
+  });
+
+  // Close mobile drawer when clicking any link
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menuBtn?.setAttribute("aria-expanded", "false");
+      if (mobileMenu) {
+        mobileMenu.style.maxHeight = "0";
+        mobileMenu.classList.remove("open");
+      }
+    });
+  });
+
+
+  // ── Header scroll shadow / blur ───────────────────────
+  const header = document.getElementById("site-header");
+
+  function onScroll(): void {
+    if (window.scrollY > 40) {
+      header?.classList.add("scrolled");
+    } else {
+      header?.classList.remove("scrolled");
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+
+  // ── Parallax floating illustration movement ───────────
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReduced) {
+    const floats = document.querySelectorAll<HTMLElement>(".hero-float");
+
+    if (floats.length > 0) {
+      // Desktop: fine cursor tracking
+      if (window.matchMedia("(pointer: fine)").matches) {
+        let isTicking = false;
+
+        document.addEventListener("mousemove", (e: MouseEvent) => {
+          if (isTicking) return;
+          isTicking = true;
+
+          requestAnimationFrame(() => {
+            const normX = (e.clientX / window.innerWidth - 0.5) * 2;
+            const normY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            floats.forEach((el) => {
+              const speed = parseFloat(el.dataset.speed || "0.02");
+              const tx = normX * speed * 85;
+              const ty = normY * speed * 85;
+              el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+            });
+
+            isTicking = false;
+          });
+        });
+      } else {
+        // Mobile / touch devices: gentle scroll-based depth
+        let scrollTicking = false;
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (scrollTicking) return;
+            scrollTicking = true;
+
+            requestAnimationFrame(() => {
+              const sy = window.scrollY;
+              const vh = window.innerHeight;
+
+              floats.forEach((el) => {
+                const speed = parseFloat(el.dataset.speed || "0.02");
+                const ty = (sy / vh) * speed * -60;
+                el.style.transform = `translate3d(0, ${ty}px, 0)`;
+              });
+
+              scrollTicking = false;
+            });
+          },
+          { passive: true }
+        );
+      }
+    }
+  }
+
+
+  // ── Accessible smooth scroll for in-page anchors ──────
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e: Event) => {
+      const href = (anchor as HTMLAnchorElement).getAttribute("href");
+      if (!href || href === "#") return;
+
+      const targetEl = document.querySelector(href);
+      if (targetEl) {
+        e.preventDefault();
+        const headerHeight = header?.offsetHeight || 0;
+        const targetPos = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: targetPos, behavior: "smooth" });
+      }
+    });
+  });
+</script>

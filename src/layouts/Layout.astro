@@ -1,0 +1,67 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title = "UMA Bakery & Sweet House — Since 1997",
+  description = "UMA Bakery & Sweet House has been serving freshly baked cakes, pastries, breads, traditional sweets, and savouries across three neighbourhood branches since 1997.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f0e6d6" id="theme-color-meta" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/branch1.png" />
+
+    <!-- Google Fonts Preconnect & Display Swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+
+    <!-- Theme Initialisation Script: executes immediately before render to eliminate FOUC -->
+    <script is:inline>
+      (function () {
+        try {
+          const stored = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = stored === "dark" || (!stored && prefersDark) ? "dark" : "light";
+          if (theme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+            const meta = document.getElementById("theme-color-meta");
+            if (meta) meta.setAttribute("content", "#1e1410");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen antialiased selection:bg-accent selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded focus:shadow-md"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
+</html>

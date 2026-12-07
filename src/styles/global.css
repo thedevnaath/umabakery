@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * UMA BAKERY & SWEET HOUSE
+ * Established 1997
+ *
+ * Visual Identity:
+ * Muted honey, caramel, golden brown, warm beige, and rich chocolate / espresso brown.
+ * Subdued, warm, easy on the eyes. Both light and dark themes are carefully calibrated
+ * to eliminate glaring whites or excessive cream brightness.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Font families */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Light theme tokens (default) — subdued artisanal warmth */
+  --color-surface: #f0e6d6;
+  --color-surface-warm: #e8dbc7;
+  --color-surface-muted: #ddd0bc;
+  --color-surface-accent: #d4c4a8;
+
+  --color-on-surface: #3b2414;
+  --color-on-surface-secondary: #5c3d24;
+  --color-on-surface-muted: #7a5c3e;
+  --color-on-surface-subtle: #9a7d5a;
+
+  --color-accent: #b8860b;
+  --color-accent-warm: #c4952a;
+  --color-accent-muted: #a07828;
+
+  --color-line: #c4b499;
+  --color-line-subtle: #d4c8b0;
+}
+
+/* Dark theme overrides via CSS variables on :root */
+:root[data-theme="dark"] {
+  --color-surface: #1e1410;
+  --color-surface-warm: #2a1c14;
+  --color-surface-muted: #362618;
+  --color-surface-accent: #43301e;
+
+  --color-on-surface: #e8dbc7;
+  --color-on-surface-secondary: #d4c4a8;
+  --color-on-surface-muted: #b09a78;
+  --color-on-surface-subtle: #8c7454;
+
+  --color-accent: #d4a030;
+  --color-accent-warm: #c49528;
+  --color-accent-muted: #a88420;
+
+  --color-line: #4a3828;
+  --color-line-subtle: #3a2a1c;
+}
+
+/* Base element styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    line-height: 1.7;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  section, footer, nav, header {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+}
